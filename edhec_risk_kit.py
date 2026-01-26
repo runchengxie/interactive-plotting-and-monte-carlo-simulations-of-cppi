@@ -408,8 +408,12 @@ def run_cppi(risky_r, safe_r=None, m=3, start=1000, floor=0.8, riskfree_rate=0.0
         risky_r = pd.DataFrame(risky_r, columns=["R"])
 
     if safe_r is None:
-        safe_r = pd.DataFrame().reindex_like(risky_r)
-        safe_r.values[:] = riskfree_rate/12 # fast way to set all values to a number
+        rf_per_period = (1 + riskfree_rate)**(1/12) - 1
+        safe_r = pd.DataFrame(
+            rf_per_period,
+            index=risky_r.index,
+            columns=risky_r.columns,
+        )
     # set up some DataFrames for saving intermediate values
     account_history = pd.DataFrame().reindex_like(risky_r)
     risky_w_history = pd.DataFrame().reindex_like(risky_r)
