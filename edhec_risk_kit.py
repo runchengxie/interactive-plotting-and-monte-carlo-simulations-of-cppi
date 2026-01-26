@@ -45,13 +45,13 @@ def get_ind_file(filetype):
     if filetype not in known_types:
         sep = ','
         raise ValueError(f'filetype must be one of:{sep.join(known_types)}')
-    if filetype is "returns":
+    if filetype == "returns":
         name = "vw_rets"
         divisor = 100
-    elif filetype is "nfirms":
+    elif filetype == "nfirms":
         name = "nfirms"
         divisor = 1
-    elif filetype is "size":
+    elif filetype == "size":
         name = "size"
         divisor = 1
     ind = pd.read_csv(f"data/ind30_m_{name}.csv", header=0, index_col=0)/divisor
@@ -269,7 +269,7 @@ def plot_ef2(n_points, er, cov):
     """
     Plots the 2-asset efficient frontier
     """
-    if er.shape[0] != 2 or er.shape[0] != 2:
+    if er.shape[0] != 2 or cov.shape[0] != 2 or cov.shape[1] != 2:
         raise ValueError("plot_ef2 can only plot 2-asset frontiers")
     weights = [np.array([w, 1-w]) for w in np.linspace(0, 1, n_points)]
     rets = [portfolio_return(w, er) for w in weights]
@@ -390,8 +390,7 @@ def plot_ef(n_points, er, cov, style='.-', legend=False, show_cml=False, riskfre
         vol_gmv = portfolio_vol(w_gmv, cov)
         # add EW
         ax.plot([vol_gmv], [r_gmv], color='midnightblue', marker='o', markersize=10)
-        
-        return ax
+    return ax
 
                          
 def run_cppi(risky_r, safe_r=None, m=3, start=1000, floor=0.8, riskfree_rate=0.03, drawdown=None):
@@ -716,7 +715,7 @@ def terminal_stats(rets, floor = 0.8, cap=np.inf, name="Stats"):
     breach = terminal_wealth < floor
     reach = terminal_wealth >= cap
     p_breach = breach.mean() if breach.sum() > 0 else np.nan
-    p_reach = breach.mean() if reach.sum() > 0 else np.nan
+    p_reach = reach.mean() if reach.sum() > 0 else np.nan
     e_short = (floor-terminal_wealth[breach]).mean() if breach.sum() > 0 else np.nan
     e_surplus = (cap-terminal_wealth[reach]).mean() if reach.sum() > 0 else np.nan
     sum_stats = pd.DataFrame.from_dict({

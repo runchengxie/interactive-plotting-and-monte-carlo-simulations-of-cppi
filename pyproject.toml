@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interactive-plotting-and-monte-carlo-simulations-of-cppi"
+version = "0.1.0"
+description = "Interactive plotting and Monte Carlo simulations for CPPI and related portfolio analytics."
+readme = "README.zh-CN.md"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.23",
+  "pandas>=1.5",
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+notebook = [
+  "ipywidgets>=8",
+  "ipython>=8",
+  "jupyter>=1.0",
+]
+
+[tool.setuptools]
+py-modules = ["edhec_risk_kit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
