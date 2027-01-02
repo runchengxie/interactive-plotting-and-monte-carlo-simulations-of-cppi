@@ -45,3 +45,9 @@ def test_terminal_stats_probabilities():
     stats = erk.terminal_stats(rets, floor=0.8, cap=1.0, name="Stats")
     assert np.isclose(stats.loc["p_breach", "Stats"], 0.0)
     assert np.isclose(stats.loc["p_reach", "Stats"], 1.0)
+
+
+def test_no_threshold_hit_has_zero_probability_and_undefined_conditional_means():
+    stats = erk.terminal_stats(pd.DataFrame([[0.0, 0.0]]), floor=0.8, cap=1.1)
+    assert (stats.loc[["p_breach", "p_reach"], "Stats"] == 0).all()
+    assert stats.loc[["e_short", "e_surplus"], "Stats"].isna().all()

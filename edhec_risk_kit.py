@@ -718,8 +718,8 @@ def terminal_stats(rets, floor = 0.8, cap=np.inf, name="Stats"):
     terminal_wealth = (rets+1).prod()
     breach = terminal_wealth < floor
     reach = terminal_wealth >= cap
-    p_breach = breach.mean() if breach.sum() > 0 else np.nan
-    p_reach = reach.mean() if reach.sum() > 0 else np.nan
+    p_breach = breach.mean()
+    p_reach = reach.mean()
     e_short = (floor-terminal_wealth[breach]).mean() if breach.sum() > 0 else np.nan
     e_surplus = (cap-terminal_wealth[reach]).mean() if reach.sum() > 0 else np.nan
     sum_stats = pd.DataFrame.from_dict({
